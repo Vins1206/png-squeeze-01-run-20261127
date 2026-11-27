@@ -32,3 +32,5 @@ and writing `/output/<id>/image.png` for all 8 instances in one run.
 - This entry (v2, brute-force filters): **703,048** — all 8 instances exact,
   ~21 s single-core for the whole set (limit 60 s), byte-identical across
   two runs
+- Fresh-set validation (set drawn from drand quicknet round 34318650, same
+  generator, never used for tuning): **699,937** — all 8 exact, ~18 s
