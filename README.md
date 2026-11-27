@@ -14,8 +14,11 @@ rewrites each 1280×720 RGBA screenshot as the smallest lossless PNG it can:
   adaptive heuristics (minimum absolute residual sum, fewest distinct byte
   pairs, and brute-force per-row trials scored by a level-4 deflate after
   the preceding 32 KiB), screened with zlib level 6.
-- **Deflate** — the winning filtered stream is re-encoded at zlib level 9
-  (default and filtered strategies, smaller kept).
+- **Deflate** — the winning filtered stream is re-encoded twice and the
+  smaller stream kept: zlib level 9 (default and filtered strategies) and
+  a custom greedy LZ77 (hash chains, chain 4096, scan-end prune, lazy
+  evaluation) encoded with optimal length-limited Huffman codes and
+  1/4/8-block splitting.
 
 ## Run it
 
@@ -29,8 +32,9 @@ and writing `/output/<id>/image.png` for all 8 instances in one run.
 ## Local results (practice set, kit scorer)
 
 - House baseline fixed-paeth 1.0.0: **420,399**
-- This entry (v2, brute-force filters): **703,048** — all 8 instances exact,
-  ~21 s single-core for the whole set (limit 60 s), byte-identical across
-  two runs
+- This entry (v3, custom greedy deflater): **710,553** — all 8 instances exact,
+  ~35 s single-core for the whole set (limit 60 s), byte-identical across
+  two runs (v2 was 703,048)
 - Fresh-set validation (set drawn from drand quicknet round 34318650, same
-  generator, never used for tuning): **699,937** — all 8 exact, ~18 s
+  generator, never used for tuning): **706,743** — all 8 exact, ~23 s
+  (v2 was 699,937)
